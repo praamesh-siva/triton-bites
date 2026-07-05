@@ -27,7 +27,7 @@ const features = [
 
 export function FeatureCards() {
   return (
-    <section className="bg-surface py-12 sm:py-16">
+    <section className="w-full bg-surface py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-wide text-triton-blue/45">

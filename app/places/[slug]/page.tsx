@@ -4,6 +4,7 @@ import {
   getAllRestaurantSlugs,
   getRestaurantBySlug,
 } from "@/lib/data/get-restaurant";
+import { getGooglePlaceForRestaurant } from "@/lib/googlePlaces";
 import type { Metadata } from "next";
 
 interface PlacePageProps {
@@ -38,5 +39,14 @@ export default async function PlacePage({ params }: PlacePageProps) {
     notFound();
   }
 
-  return <RestaurantDetail restaurant={restaurant} />;
+  const googlePlace = await getGooglePlaceForRestaurant({
+    name: restaurant.name,
+    neighborhood: restaurant.neighborhood,
+    address: restaurant.address,
+    googleSearchQuery: restaurant.googleSearchQuery,
+  });
+
+  return (
+    <RestaurantDetail restaurant={restaurant} googlePlace={googlePlace} />
+  );
 }

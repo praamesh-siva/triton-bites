@@ -14,7 +14,7 @@ const previewSpots = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-triton-blue/10 bg-gradient-to-b from-triton-blue to-triton-blue-light">
+    <section className="relative w-full overflow-hidden border-b border-triton-blue/10 bg-gradient-to-b from-triton-blue to-triton-blue-light">
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -right-16 top-0 h-56 w-56 rounded-full bg-triton-gold/20 blur-3xl" />
         <div className="absolute -left-20 bottom-0 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
@@ -36,21 +36,13 @@ export function Hero() {
             budget, distance, and student impressions — built for Tritons.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6">
             <Button
               href="/browse"
               size="sm"
               className="rounded-lg bg-triton-gold px-5 py-2.5 text-sm font-semibold text-triton-blue shadow-sm hover:bg-triton-gold/90"
             >
               Browse restaurants
-            </Button>
-            <Button
-              href="/browse"
-              variant="ghost"
-              size="sm"
-              className="rounded-lg border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold !text-white hover:border-white/50 hover:bg-white/20"
-            >
-              Find cheap eats
             </Button>
           </div>
 

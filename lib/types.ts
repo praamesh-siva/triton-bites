@@ -24,4 +24,6 @@ export interface Restaurant {
   overallImpression: string;
   neighborhood: string;
   bestMenuItems: string[];
+  address: string;
+  googleSearchQuery: string;
 }

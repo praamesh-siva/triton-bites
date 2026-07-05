@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
+import type { GooglePlaceResult } from "@/lib/googlePlaces";
 import type { Restaurant } from "@/lib/types";
 import {
   estimateDriveTime,
@@ -11,9 +12,13 @@ import {
 
 interface RestaurantDetailProps {
   restaurant: Restaurant;
+  googlePlace?: GooglePlaceResult | null;
 }
 
-export function RestaurantDetail({ restaurant }: RestaurantDetailProps) {
+export function RestaurantDetail({
+  restaurant,
+  googlePlace,
+}: RestaurantDetailProps) {
   const driveTime = estimateDriveTime(restaurant.distanceFromUCSD);
   const transitTime = estimateTransitTime(restaurant.distanceFromUCSD);
 
@@ -77,6 +82,59 @@ export function RestaurantDetail({ restaurant }: RestaurantDetailProps) {
           </DetailStat>
         </div>
 
+        {googlePlace && hasGooglePlaceInfo(googlePlace) && (
+          <section className="mt-8 rounded-xl border border-triton-blue/10 bg-white p-5">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-triton-blue/45">
+              Live Google Info
+            </h2>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {googlePlace.rating != null && (
+                <DetailStat label="Google rating">
+                  <span className="inline-flex items-center gap-1">
+                    <span className="text-triton-gold">★</span>
+                    {formatRating(googlePlace.rating)} / 5
+                  </span>
+                </DetailStat>
+              )}
+              {googlePlace.userRatingCount != null && (
+                <DetailStat label="Google review count">
+                  {googlePlace.userRatingCount.toLocaleString()} reviews
+                </DetailStat>
+              )}
+            </div>
+
+            {googlePlace.formattedAddress && (
+              <p className="mt-4 text-sm text-triton-blue/75">
+                {googlePlace.formattedAddress}
+              </p>
+            )}
+
+            <div className="mt-4 flex flex-wrap gap-4">
+              {googlePlace.googleMapsUri && (
+                <a
+                  href={googlePlace.googleMapsUri}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-triton-blue underline decoration-triton-gold/60 underline-offset-2 transition-colors hover:text-triton-blue-light"
+                >
+                  View on Google Maps →
+                </a>
+              )}
+              {googlePlace.websiteUri && (
+                <a
+                  href={googlePlace.websiteUri}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-medium text-triton-blue underline decoration-triton-gold/60 underline-offset-2 transition-colors hover:text-triton-blue-light"
+                >
+                  Visit website →
+                </a>
+              )}
+            </div>
+          </section>
+        )}
+
         <section className="mt-8 rounded-xl border border-triton-blue/10 bg-white p-5">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-triton-blue/45">
             Best menu items
@@ -104,6 +162,16 @@ export function RestaurantDetail({ restaurant }: RestaurantDetailProps) {
         </section>
       </div>
     </div>
+  );
+}
+
+function hasGooglePlaceInfo(place: GooglePlaceResult): boolean {
+  return (
+    place.rating != null ||
+    place.userRatingCount != null ||
+    Boolean(place.formattedAddress) ||
+    Boolean(place.googleMapsUri) ||
+    Boolean(place.websiteUri)
   );
 }
 
