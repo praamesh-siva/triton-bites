@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { RestaurantCard } from "@/components/browse/RestaurantCard";
 import { CUISINES, type Cuisine } from "@/lib/types";
-import type { Restaurant } from "@/lib/types";
+import type { RestaurantWithGoogleReviews } from "@/lib/data/enrich-restaurants-with-google";
 import { cn } from "@/lib/utils";
 
 interface BrowseContentProps {
-  restaurants: Restaurant[];
+  restaurants: RestaurantWithGoogleReviews[];
 }
 
 export function BrowseContent({ restaurants }: BrowseContentProps) {

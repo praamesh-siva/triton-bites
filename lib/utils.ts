@@ -20,6 +20,17 @@ export function formatRating(rating: number): string {
   return rating.toFixed(1);
 }
 
+export function formatReviewCount(count: number): string {
+  return count.toLocaleString();
+}
+
+export function getDisplayRating(
+  mockRating: number,
+  googleRating: number | null | undefined,
+): number {
+  return googleRating ?? mockRating;
+}
+
 export function cn(...classes: (string | false | null | undefined)[]): string {
   return classes.filter(Boolean).join(" ");
 }

@@ -1,4 +1,5 @@
 import { BrowseContent } from "@/components/browse/BrowseContent";
+import { enrichRestaurantsWithGoogleReviews } from "@/lib/data/enrich-restaurants-with-google";
 import { restaurants } from "@/lib/data/restaurants";
 import type { Metadata } from "next";
 
@@ -8,7 +9,9 @@ export const metadata: Metadata = {
     "Browse restaurants near UCSD filtered by cuisine, budget, distance, and student ratings.",
 };
 
-export default function BrowsePage() {
+export default async function BrowsePage() {
+  const restaurantsWithReviews = await enrichRestaurantsWithGoogleReviews();
+
   return (
     <div className="bg-surface min-h-full">
       <div className="border-b border-triton-blue/10 bg-white">
@@ -24,7 +27,7 @@ export default function BrowsePage() {
       </div>
 
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-        <BrowseContent restaurants={restaurants} />
+        <BrowseContent restaurants={restaurantsWithReviews} />
       </div>
     </div>
   );

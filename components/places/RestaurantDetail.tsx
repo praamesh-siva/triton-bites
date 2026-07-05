@@ -8,6 +8,8 @@ import {
   formatDistance,
   formatPriceLevel,
   formatRating,
+  formatReviewCount,
+  getDisplayRating,
 } from "@/lib/utils";
 
 interface RestaurantDetailProps {
@@ -21,6 +23,10 @@ export function RestaurantDetail({
 }: RestaurantDetailProps) {
   const driveTime = estimateDriveTime(restaurant.distanceFromUCSD);
   const transitTime = estimateTransitTime(restaurant.distanceFromUCSD);
+  const displayRating = getDisplayRating(
+    restaurant.rating,
+    googlePlace?.rating,
+  );
 
   return (
     <div className="bg-surface min-h-full">
@@ -60,9 +66,17 @@ export function RestaurantDetail({
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid gap-4 sm:grid-cols-2">
           <DetailStat label="Rating">
-            <span className="inline-flex items-center gap-1">
-              <span className="text-triton-gold">★</span>
-              {formatRating(restaurant.rating)} / 5
+            <span className="inline-flex flex-wrap items-center gap-x-1 gap-y-0.5">
+              <span className="inline-flex items-center gap-1">
+                <span className="text-triton-gold">★</span>
+                {formatRating(displayRating)} / 5
+              </span>
+              {googlePlace?.userRatingCount != null && (
+                <span className="font-normal text-triton-blue/55">
+                  · {formatReviewCount(googlePlace.userRatingCount)} Google
+                  reviews
+                </span>
+              )}
             </span>
           </DetailStat>
           <DetailStat label="Budget score">
@@ -93,7 +107,7 @@ export function RestaurantDetail({
                 <DetailStat label="Google rating">
                   <span className="inline-flex items-center gap-1">
                     <span className="text-triton-gold">★</span>
-                    {formatRating(googlePlace.rating)} / 5
+                    {formatRating(displayRating)} / 5
                   </span>
                 </DetailStat>
               )}

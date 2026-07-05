@@ -1,21 +1,27 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
-import type { Restaurant } from "@/lib/types";
+import type { RestaurantWithGoogleReviews } from "@/lib/data/enrich-restaurants-with-google";
 import {
   estimateDriveTime,
   estimateTransitTime,
   formatDistance,
   formatPriceLevel,
   formatRating,
+  formatReviewCount,
+  getDisplayRating,
 } from "@/lib/utils";
 
 interface RestaurantCardProps {
-  restaurant: Restaurant;
+  restaurant: RestaurantWithGoogleReviews;
 }
 
 export function RestaurantCard({ restaurant }: RestaurantCardProps) {
   const driveTime = estimateDriveTime(restaurant.distanceFromUCSD);
   const transitTime = estimateTransitTime(restaurant.distanceFromUCSD);
+  const displayRating = getDisplayRating(
+    restaurant.rating,
+    restaurant.googleRating,
+  );
 
   return (
     <Link
@@ -47,7 +53,12 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-triton-blue/60">
         <span className="inline-flex items-center gap-1 font-medium text-triton-blue">
           <span className="text-triton-gold">★</span>
-          {formatRating(restaurant.rating)}
+          {formatRating(displayRating)}
+          {restaurant.googleReviewCount != null && (
+            <span className="font-normal text-triton-blue/50">
+              ({formatReviewCount(restaurant.googleReviewCount)} Google reviews)
+            </span>
+          )}
         </span>
         <span>Budget {restaurant.budgetScore}/10</span>
         <span>{formatDistance(restaurant.distanceFromUCSD)}</span>
