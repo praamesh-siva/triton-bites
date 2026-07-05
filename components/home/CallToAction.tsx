@@ -10,7 +10,7 @@ export function CallToAction() {
               Ready to find your next spot?
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-white/70 sm:text-base">
-              15 restaurants near UCSD, filterable by cuisine and budget.
+              16 restaurants near UCSD, filterable by cuisine and budget.
             </p>
           </div>
           <Button

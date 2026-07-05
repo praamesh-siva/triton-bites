@@ -241,4 +241,20 @@ export const restaurants: Restaurant[] = [
       "Urban Plates 8707 Villa La Jolla Drive La Jolla CA 92037",
     bestMenuItems: ["Grass-Fed Steak Plate", "Harvest Salad", "Pesto Chicken Sandwich"],
   },
+  {
+    id: "harrys-coffee-shop",
+    name: "Harry's Coffee Shop",
+    cuisines: ["Cheap Eats", "Cafes"],
+    priceLevel: 2,
+    rating: 4.6,
+    distanceFromUCSD: 1.3,
+    budgetScore: 6,
+    overallImpression:
+      "A La Jolla institution since 1960 — classic diner breakfasts, burgers, and milkshakes a short drive from campus.",
+    neighborhood: "La Jolla",
+    address: "7545 Girard Avenue, La Jolla, CA 92037",
+    googleSearchQuery:
+      "Harry's Coffee Shop 7545 Girard Avenue La Jolla CA 92037",
+    bestMenuItems: ["California Breakfast", "Harry's Burger", "Chocolate Milkshake"],
+  },
 ];

@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/Button";
 
 const stats = [
-  { value: "15+", label: "Restaurants" },
+  { value: "16+", label: "Restaurants" },
   { value: "8", label: "Cuisines" },
   { value: "<3 mi", label: "From campus" },
 ];
